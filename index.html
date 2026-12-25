@@ -28,6 +28,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,26,0.
 .nav-links a:hover{color:var(--gold);}
 .nav-cta{background:var(--gold);color:var(--dark2);padding:10px 20px;border-radius:4px;font-family:"Montserrat",sans-serif;font-weight:700;font-size:0.78rem;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:background 0.3s;}
 .nav-cta:hover{background:var(--gold-light);}
+.nav-admin{background:transparent;color:var(--white);padding:9px 15px;border:1px solid rgba(255,255,255,.36);border-radius:4px;cursor:pointer;font-family:"Montserrat",sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.7px;text-transform:uppercase;transition:all .25s;}
+.nav-admin:hover{border-color:var(--gold);color:var(--gold);}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none;}
 .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s;}
 .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
@@ -238,10 +240,52 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,26,0.
 
 /* ADMIN */
 #admin-portal{margin-top:50px;background:var(--white);border-radius:16px;padding:42px;border:2px solid var(--gold);box-shadow:var(--shadow);}
+#admin-portal[hidden],#admin-login-modal[hidden],#contact-modal[hidden],#services-modal[hidden]{display:none!important;}
+#admin-portal:not([hidden]){position:fixed;inset:0;z-index:1150;display:block;margin:0;padding:32px 5%;border:0;border-radius:0;box-shadow:none;background:#f3f5f7;overflow-y:auto;overscroll-behavior:contain;}
+#admin-portal:not([hidden])>.adm-hdr,#admin-portal:not([hidden])>#admin-content{width:min(1180px,100%);margin-left:auto;margin-right:auto;}
+#admin-portal:not([hidden])>.adm-hdr{margin-bottom:20px;}
+#admin-portal:not([hidden])>#admin-content{padding:24px;background:#fff;border:1px solid #e6e9ee;border-radius:14px;box-shadow:0 12px 36px rgba(20,30,40,.08);}
 .adm-hdr{display:flex;align-items:center;gap:14px;margin-bottom:32px;}
 .adm-hdr-icon{width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
 .adm-hdr h3{font-family:"Montserrat",sans-serif;font-weight:900;font-size:1.4rem;color:var(--dark);}
 .adm-hdr p{color:#999;font-size:0.8rem;margin-top:2px;}
+.admin-logout{margin-left:auto;background:#292929;color:#fff;border:0;border-radius:7px;padding:10px 15px;cursor:pointer;font-family:"Montserrat",sans-serif;font-size:.76rem;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s;}
+.admin-logout:hover{background:#444;transform:translateY(-1px);}
+.admin-login-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(8,12,16,.76);backdrop-filter:blur(8px);}
+.admin-login-dialog{position:relative;width:min(460px,100%);background:#fff;border:1px solid rgba(255,255,255,.45);border-top:4px solid var(--gold);border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.42);padding:22px;}
+.admin-login-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f1f1;color:#333;font-size:1.5rem;line-height:1;cursor:pointer;}
+.admin-login-dialog .lock-wrap{padding:24px 8px 10px;}
+.admin-login-dialog .lock-row{flex-wrap:nowrap;}
+.admin-login-dialog .lock-input{flex:1;min-width:0;}
+.contact-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(8,12,16,.76);backdrop-filter:blur(8px);}
+.contact-dialog{position:relative;width:min(560px,100%);padding:30px;background:#fff;border:1px solid rgba(255,255,255,.45);border-top:4px solid var(--gold);border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.42);}
+.contact-dialog .admin-login-close{top:14px;right:14px;}
+.contact-kicker{display:block;color:var(--gold-dark);font-family:"Montserrat",sans-serif;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.contact-dialog h2{padding-right:40px;color:var(--dark);font-family:"Montserrat",sans-serif;font-size:1.55rem;font-weight:900;}
+.contact-dialog>p{margin-top:9px;color:var(--gray);font-size:.9rem;line-height:1.7;}
+.contact-details{display:grid;gap:10px;margin:22px 0;}
+.contact-detail{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #ececec;border-radius:10px;background:#fafafa;color:var(--dark);text-decoration:none;}
+a.contact-detail:hover{border-color:var(--gold);background:#fffaf0;}
+.contact-detail-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:10px;background:rgba(245,168,0,.16);font-size:1.15rem;}
+.contact-detail small,.contact-detail strong{display:block;}
+.contact-detail small{color:#888;font-family:"Montserrat",sans-serif;font-size:.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.contact-detail strong{font-family:"Montserrat",sans-serif;font-size:.84rem;font-weight:800;overflow-wrap:anywhere;}
+.contact-modal-close-btn{width:100%;padding:12px;border:0;border-radius:8px;background:var(--dark2);color:#fff;font-family:"Montserrat",sans-serif;font-size:.8rem;font-weight:800;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.contact-modal-close-btn:hover{background:#383838;}
+.services-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(8,12,16,.76);backdrop-filter:blur(8px);}
+.services-modal-dialog{position:relative;width:min(560px,100%);max-height:min(90vh,900px);overflow-y:auto;overscroll-behavior:contain;padding:30px;background:#fff;border:1px solid rgba(255,255,255,.45);border-top:4px solid var(--gold);border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.42);}
+.services-modal-dialog .admin-login-close{top:14px;right:14px;}
+.services-modal-content{padding:0!important;background:transparent!important;}
+.services-modal-content .sec-head{margin-bottom:28px;}
+.services-modal-content .sec-title{padding:0 40px;}
+.services-modal-content .srv-grid{grid-template-columns:1fr;gap:10px;margin:18px 0;}
+.services-modal-content .srv-card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:start;padding:13px;border:1px solid #ececec;border-radius:10px;background:#fafafa;box-shadow:none;}
+.services-modal-content .srv-card:hover{transform:none;box-shadow:none;}
+.services-modal-content .srv-icon{grid-row:1 / span 3;width:42px;height:42px;margin:0;}
+.services-modal-content .srv-title{margin:0 0 3px;}
+.services-modal-content .srv-desc{line-height:1.55;}
+.services-modal-content .srv-project-link{margin-top:5px;}
+.services-modal-close-btn{width:100%;margin-top:22px;padding:12px;border:0;border-radius:8px;background:var(--dark2);color:#fff;font-family:"Montserrat",sans-serif;font-size:.8rem;font-weight:800;text-transform:uppercase;cursor:pointer;}
 .adm-tabs{display:flex;border-radius:10px;overflow:hidden;border:2px solid #e0e0e0;width:fit-content;margin-bottom:28px;}
 .tab-btn{padding:10px 22px;background:none;border:none;cursor:pointer;font-family:"Montserrat",sans-serif;font-weight:700;font-size:0.79rem;color:var(--gray);transition:all 0.3s;}
 .tab-btn.active{background:var(--gold);color:var(--dark2);}
@@ -342,12 +386,20 @@ footer{background:var(--dark2);padding:44px 5% 24px;}
   .eco-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .res-grid{grid-template-columns:repeat(3,1fr);}
   .form-grid{grid-template-columns:repeat(2,1fr);}
-  .nav-links{gap:14px;}
-  .nav-links a{font-size:.7rem;}
+  .nav-links{gap:10px;}
+  .nav-links a{font-size:.66rem;}
+  .nav-cta{padding:9px 12px;font-size:.68rem;}
+  .nav-admin{padding:8px 11px;font-size:.68rem;}
+}
+@media(max-width:1000px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:flex;}
 }
 @media(max-width:768px){
   nav{padding:0 4%;}
   .nav-links,.nav-cta{display:none;}
+  .nav-admin{padding:8px 10px;font-size:.68rem;}
   .hamburger{display:flex;}
   .mobile-menu{display:flex;}
   #hero{padding:88px 5% 46px;text-align:center;}
@@ -374,6 +426,19 @@ footer{background:var(--dark2);padding:44px 5% 24px;}
   .photo-grid{grid-template-columns:repeat(2,1fr);}
   .mat-table{display:block;overflow-x:auto;white-space:nowrap;}
   #admin-portal{padding:18px;margin-top:32px;}
+  #admin-portal:not([hidden]){padding:20px 14px;}
+  #admin-portal:not([hidden])>#admin-content{padding:16px;}
+  #admin-portal .adm-hdr{flex-wrap:wrap;gap:11px;}
+  #admin-portal .admin-logout{margin-left:0;}
+  .admin-login-modal{padding:14px;}
+  .admin-login-dialog{padding:18px;}
+  .contact-modal{padding:14px;}
+  .contact-dialog{padding:24px 18px;}
+  .services-modal{padding:14px;}
+  .services-modal-dialog{max-height:90dvh;padding:24px 18px;}
+  .services-modal-dialog .admin-login-close{margin:-10px -8px 0 0;}
+  .admin-login-dialog .lock-row{flex-direction:column;}
+  .admin-login-dialog .lock-input,.admin-login-dialog .lock-btn{width:100%;}
   .form-grid{grid-template-columns:1fr;}
   .adm-tabs{width:100%;}
   .tab-btn{flex:1;padding:9px 10px;font-size:0.74rem;}
@@ -493,25 +558,80 @@ nav.scrolled{background:rgba(20,20,20,.96);box-shadow:0 8px 30px rgba(0,0,0,.32)
   </a>
   <ul class="nav-links">
     <li><a href="#hero">Kryefaqja</a></li>
-    <li><a href="#sherbimet">Shërbimet</a></li>
+    <li><a href="#sherbimet" aria-haspopup="dialog" aria-controls="services-modal" onclick="event.preventDefault();openServicesModal()">Shërbimet</a></li>
     <li><a href="#eco">Materialet</a></li>
     <li><a href="#punimet">Punimet</a></li>
     <li><a href="#dokumentet">Marrëveshje</a></li>
-    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#kontakt" aria-haspopup="dialog" aria-controls="contact-modal" onclick="event.preventDefault();openContactModal()">Kontakt</a></li>
   </ul>
   <a href="tel:+355699617460" class="nav-cta">📞 +355 699 617 460</a>
+  <button type="button" class="nav-admin" id="admin-nav-button" onclick="openAdminPanel()">Sign in</button>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#hero"      onclick="closeMenu()">Kryefaqja</a>
-  <a href="#sherbimet" onclick="closeMenu()">Shërbimet</a>
+  <a href="#sherbimet" aria-haspopup="dialog" aria-controls="services-modal" onclick="closeMenu();openServicesModal();return false;">Shërbimet</a>
   <a href="#eco"       onclick="closeMenu()">Materialet</a>
   <a href="#punimet"   onclick="closeMenu()">Punimet</a>
   <a href="#dokumentet" onclick="closeMenu()">Marrëveshje &amp; Garanci</a>
-  <a href="#kontakt"   onclick="closeMenu()">Kontakt</a>
+  <a href="#kontakt" aria-haspopup="dialog" aria-controls="contact-modal" onclick="closeMenu();openContactModal();return false;">Kontakt</a>
   <a href="tel:+355699617460" class="mob-cta" onclick="closeMenu()">📞 +355 699 617 460</a>
+</div>
+
+<div class="services-modal" id="services-modal" hidden>
+  <div class="services-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="services-modal-title">
+    <button type="button" class="admin-login-close" id="services-modal-close" aria-label="Mbyll shërbimet" onclick="closeServicesModal()">×</button>
+    <div id="services-modal-content"></div>
+    <button type="button" class="services-modal-close-btn" onclick="closeServicesModal()">Mbyll shërbimet</button>
+  </div>
+</div>
+
+<div class="contact-modal" id="contact-modal" hidden>
+  <div class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <button type="button" class="admin-login-close" id="contact-modal-close" aria-label="Mbyll kontaktet" onclick="closeContactModal()">×</button>
+    <span class="contact-kicker">DAJA Rikonstruksion</span>
+    <h2 id="contact-modal-title">Na kontaktoni</h2>
+    <p>Jemi gati t’ju ndihmojmë me pyetje, ofertë ose konsulencë për objektin tuaj.</p>
+    <div class="contact-details">
+      <a class="contact-detail" href="tel:+355699617460">
+        <span class="contact-detail-icon" aria-hidden="true">📞</span>
+        <span><small>Telefon</small><strong>+355 699 617 460</strong></span>
+      </a>
+      <a class="contact-detail" href="mailto:dajarikonstruksion26@gmail.com">
+        <span class="contact-detail-icon" aria-hidden="true">✉️</span>
+        <span><small>Email</small><strong>dajarikonstruksion26@gmail.com</strong></span>
+      </a>
+      <div class="contact-detail">
+        <span class="contact-detail-icon" aria-hidden="true">⏰</span>
+        <span><small>Orari</small><strong>E Hënë – E Shtunë, 08:00–18:00</strong></span>
+      </div>
+    </div>
+    <button type="button" class="contact-modal-close-btn" onclick="closeContactModal()">Mbyll</button>
+  </div>
+</div>
+
+<div class="admin-login-modal" id="admin-login-modal" hidden>
+  <div class="admin-login-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <button type="button" class="admin-login-close" aria-label="Mbyll dritaren e hyrjes" onclick="closeAdminLogin()">×</button>
+    <div id="admin-lock">
+      <div class="lock-wrap">
+        <div id="lock-icon" style="font-size:2.7rem;">🔒</div>
+        <h4 id="admin-login-title">Hyrja e Administratorit</h4>
+        <p>Ky panel është vetëm për administratorët e DAJA Rikonstruksion.</p>
+        <div class="lock-row">
+          <input type="password" class="lock-input" id="adminPass" placeholder="Fjalëkalimi" autocomplete="current-password">
+          <button type="button" class="lock-btn" id="login-btn" onclick="adminLogin()">Sign in</button>
+        </div>
+        <div id="attempt-info" style="margin-top:9px;min-height:20px;"></div>
+        <div id="lockout-bar-wrap">
+          <div class="bar-bg"><div id="lockout-bar"></div></div>
+          <p id="lockout-countdown"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- HERO -->
@@ -705,31 +825,14 @@ nav.scrolled{background:rgba(20,20,20,.96);box-shadow:0 8px 30px rgba(0,0,0,.32)
   </div>
 
   <!-- PANELI ADMIN -->
-  <div id="admin-portal">
+  <div id="admin-portal" hidden>
     <div class="adm-hdr">
       <div class="adm-hdr-icon">⚙️</div>
       <div>
         <h3>Paneli i Administratorit</h3>
         <p>Shto punime · Vendos kodin serial · Gjenero certifikata garancie</p>
       </div>
-    </div>
-
-    <!-- LOCK -->
-    <div id="admin-lock">
-      <div class="lock-wrap">
-        <div id="lock-icon" style="font-size:2.7rem;">🔒</div>
-        <h4>Akses i Kufizuar</h4>
-        <p>Ky panel është vetëm për administratorët e DAJA Rikonstruksion.</p>
-        <div class="lock-row">
-          <input type="password" class="lock-input" id="adminPass" placeholder="Fjalëkalimi">
-          <button class="lock-btn" id="login-btn" onclick="adminLogin()">Hyr →</button>
-        </div>
-        <div id="attempt-info" style="margin-top:9px;min-height:20px;"></div>
-        <div id="lockout-bar-wrap">
-          <div class="bar-bg"><div id="lockout-bar"></div></div>
-          <p id="lockout-countdown"></p>
-        </div>
-      </div>
+      <button type="button" class="admin-logout" onclick="adminLogout()">Sign out</button>
     </div>
 
     <!-- CONTENT -->
@@ -1083,6 +1186,83 @@ function toast(msg,dur=3500){const t=document.getElementById('toast');t.textCont
 function toggleMenu(){const m=document.getElementById('mobileMenu'),b=document.getElementById('hamburger'),o=m.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
 function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
 document.getElementById('mobileMenu').addEventListener('click',e=>{if(e.target===e.currentTarget)closeMenu();});
+let servicesModalReturnFocus=null,servicesPreviousOverflow='';
+function openServicesModal(){
+  const modal=document.getElementById('services-modal');
+  if(!modal.hidden)return;
+  const activeElement=document.activeElement;
+  servicesModalReturnFocus=activeElement.closest('#mobileMenu')?document.getElementById('hamburger'):activeElement;
+  servicesPreviousOverflow=document.body.style.overflow;
+  const services=document.getElementById('sherbimet').cloneNode(true);
+  services.removeAttribute('id');
+  services.classList.add('services-modal-content');
+  services.querySelectorAll('.motion-item').forEach(element=>element.classList.remove('motion-item','is-revealed'));
+  services.querySelector('.sec-title').id='services-modal-title';
+  document.getElementById('services-modal-content').replaceChildren(services);
+  modal.hidden=false;
+  document.body.style.overflow='hidden';
+  document.getElementById('services-modal-close').focus();
+}
+function closeServicesModal(){
+  const modal=document.getElementById('services-modal');
+  if(modal.hidden)return;
+  modal.hidden=true;
+  document.body.style.overflow=servicesPreviousOverflow;
+  servicesPreviousOverflow='';
+  if(servicesModalReturnFocus&&typeof servicesModalReturnFocus.focus==='function')servicesModalReturnFocus.focus();
+}
+document.getElementById('services-modal').addEventListener('click',event=>{
+  if(event.target===event.currentTarget)closeServicesModal();
+  if(event.target.closest('a.srv-project-link'))closeServicesModal();
+});
+let contactModalReturnFocus=null,contactPreviousOverflow='';
+function openContactModal(){
+  const modal=document.getElementById('contact-modal');
+  if(!modal.hidden)return;
+  contactModalReturnFocus=document.querySelector('#mainNav [aria-controls="contact-modal"]');
+  contactPreviousOverflow=document.body.style.overflow;
+  modal.hidden=false;
+  document.body.style.overflow='hidden';
+  document.getElementById('contact-modal-close').focus();
+}
+function closeContactModal(){
+  const modal=document.getElementById('contact-modal');
+  if(modal.hidden)return;
+  modal.hidden=true;
+  document.body.style.overflow=contactPreviousOverflow;
+  contactPreviousOverflow='';
+  if(contactModalReturnFocus&&typeof contactModalReturnFocus.focus==='function')contactModalReturnFocus.focus();
+}
+document.getElementById('contact-modal').addEventListener('click',event=>{
+  if(event.target===event.currentTarget)closeContactModal();
+});
+let adminLoginReturnFocus=null,adminPreviousOverflow='';
+function openAdminPanel(){
+  const portal=document.getElementById('admin-portal');
+  if(!portal.hidden)return;
+  adminLoginReturnFocus=document.activeElement;
+  adminPreviousOverflow=document.body.style.overflow;
+  document.getElementById('admin-login-modal').hidden=false;
+  document.body.style.overflow='hidden';
+  document.getElementById('adminPass').focus();
+}
+function closeAdminLogin(){
+  const modal=document.getElementById('admin-login-modal');
+  if(modal.hidden)return;
+  modal.hidden=true;
+  document.body.style.overflow=adminPreviousOverflow;
+  adminPreviousOverflow='';
+  if(adminLoginReturnFocus&&typeof adminLoginReturnFocus.focus==='function')adminLoginReturnFocus.focus();
+}
+document.getElementById('admin-login-modal').addEventListener('click',event=>{
+  if(event.target===event.currentTarget)closeAdminLogin();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  if(!document.getElementById('admin-login-modal').hidden)closeAdminLogin();
+  if(!document.getElementById('contact-modal').hidden)closeContactModal();
+  if(!document.getElementById('services-modal').hidden)closeServicesModal();
+});
 function updateScrollChrome(){
   const scrolled=window.scrollY>50,showTop=window.scrollY>500,topButton=document.getElementById('back-to-top');
   document.getElementById('mainNav').classList.toggle('scrolled',scrolled);
@@ -1100,7 +1280,7 @@ function initMotion(){
       if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target);}
     });
   },{threshold:.12,rootMargin:'0px 0px -24px 0px'});
-  const targets=document.querySelectorAll('.sec-head,.srv-card,.brand-card,.eco-project-card,.why-card,.verify-box,#admin-portal,.contact-grid,.cf-card');
+  const targets=document.querySelectorAll('.sec-head,.srv-card,.brand-card,.eco-project-card,.why-card,.verify-box,.contact-grid,.cf-card');
   targets.forEach((element,index)=>{
     element.classList.add('motion-item');
     element.style.setProperty('--reveal-delay',`${index%4*70}ms`);
@@ -1253,10 +1433,33 @@ function adminLogin(){
   const s=getLock(),now=Date.now();
   if(s.u>now){startLockTimer(s.u);return;}
   const p=document.getElementById('adminPass').value;
-  if(p==='kompanidaja2026$$'){saveLock({a:0,u:0});document.getElementById('admin-lock').style.display='none';document.getElementById('admin-content').style.display='block';toast('✅ Hyrje e suksesshme!');renderAdminList();return;}
+  if(p==='kompanidaja2026$$'){
+    saveLock({a:0,u:0});
+    document.getElementById('admin-login-modal').hidden=true;
+    document.getElementById('admin-lock').hidden=true;
+    document.getElementById('admin-content').style.display='block';
+    const portal=document.getElementById('admin-portal');
+    portal.hidden=false;
+    document.getElementById('admin-nav-button').textContent='Paneli';
+    toast('✅ Hyrje e suksesshme!');
+    renderAdminList();
+    document.querySelector('.admin-logout').focus();
+    return;
+  }
   const na=s.a+1;
   if(na>=MAX_ATT){const u=now+LOCK_MS;saveLock({a:na,u});toast('🚫 Bllokuar 5 minuta!');startLockTimer(u);}
   else{saveLock({a:na,u:0});toast(`❌ Gabim! (${na}/${MAX_ATT})`);document.getElementById('adminPass').style.borderColor='#ff4444';document.getElementById('adminPass').value='';setTimeout(()=>document.getElementById('adminPass').style.borderColor='#e0e0e0',2000);const r=MAX_ATT-na;if(r<=WARN_AT)setAttemptInfo(`⚠️ ${r} provë e mbetur!`,'#F5A800');}
+}
+function adminLogout(){
+  document.getElementById('admin-content').style.display='none';
+  document.getElementById('admin-portal').hidden=true;
+  document.getElementById('admin-lock').hidden=false;
+  document.getElementById('adminPass').value='';
+  document.body.style.overflow=adminPreviousOverflow;
+  adminPreviousOverflow='';
+  document.getElementById('admin-nav-button').textContent='Sign in';
+  toast('🚪 Dole nga paneli i administratorit.');
+  document.getElementById('admin-nav-button').focus();
 }
 document.getElementById('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin();});
 
