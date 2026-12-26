@@ -1602,7 +1602,8 @@ function initConradWorkGallery(container=document){
       button.onclick=()=>openConradVideoLightbox(button);
       const video=document.createElement('video');
       const originalVideoSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
-      video.src=originalVideoSrc;
+      const baseName=name.replace(/\.mp4$/i,'');
+      video.src=`assets/conrad-corfu/web/${encodeURIComponent(baseName+'.mp4')}`;
       video.muted=true;
       video.preload='none';
       video.playsInline=true;
@@ -1651,7 +1652,9 @@ function openConradVideoLightbox(button){
   const lightbox=document.getElementById('conrad-lightbox');
   const video=document.createElement('video');
   const originalSrc=button.dataset.mediaSrc;
-  video.src=originalSrc;
+  const fileName=originalSrc.split('/').pop();
+  const baseName=fileName.replace(/\.mp4$/i,'');
+  video.src=`assets/conrad-corfu/web/${encodeURIComponent(baseName+'.mp4')}`;
   video.poster='assets/conrad-corfu/conrad-outdoor-pool.jpg';
   video.onerror=()=>{
     // Keep the original MP4 available through the download link if this browser cannot decode it.
