@@ -957,10 +957,10 @@ footer{background:#0b2238;}
             </button>
           </div>
           <div class="eco-project-copy">
-            <span class="eco-project-kicker">Conrad Corfu · Hidroizolim</span>
-            <h4>Hidroizolim në resort</h4>
-            <p>Hidroizolime për pishina, ballkone dhe zona të tjera të resortit Conrad Corfu.</p>
-            <a class="eco-project-link" href="#conrad-gallery" onclick="event.preventDefault();openConradPortfolioModal()">Shiko fotot dhe videot <span>→</span></a>
+            <span class="eco-project-kicker">Conrad Corfu · Resorti</span>
+            <h4>Hidroizolime</h4>
+            <p>Pamje të pishinave, lagunës dhe zonave të jashtme të resortit Conrad Corfu.</p>
+            <a class="eco-project-link" href="#conrad-gallery" onclick="event.preventDefault();openConradPortfolioModal()">Shiko pamjet <span>→</span></a>
           </div>
         </article>
         <article class="eco-project-card" data-project-category="kapot">
@@ -979,9 +979,9 @@ footer{background:#0b2238;}
       </div>
       <div class="conrad-gallery" id="conrad-gallery" hidden>
         <div class="conrad-gallery-head">
-          <div class="sec-tag">Portofoli real i punimeve</div>
-          <h3>Conrad Corfu · <span>Hidroizolim</span></h3>
-          <p>Dokumentim nga punimet e kryera në pishina, ballkone dhe seksione të tjera të resortit Conrad Corfu.</p>
+          <div class="sec-tag">Pamje të resortit</div>
+          <h3>Conrad Corfu · <span>Resorti</span></h3>
+          <p>Pamje kryesore të pishinave, lagunës dhe zonave të resortit Conrad Corfu.</p>
         </div>
         <div class="conrad-primary-grid" aria-label="Pamje kryesore të resortit Conrad Corfu">
           <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-outdoor-pool.jpg" aria-label="Hap pamjen kryesore: Pishina e jashtme Conrad Corfu" onclick="openConradLightbox(this)"><img src="assets/conrad-corfu/conrad-outdoor-pool.jpg?v=20261226" alt="Pishina e jashtme dhe zona e relaksit në Conrad Corfu" loading="eager" onerror="this.onerror=null;this.src='https://stories-editor.hilton.com/emea/wp-content/uploads/sites/2/2025/10/Conrad-Corfu-Outdoor-Pool.jpg?w=1920&h=1351&crop=1&q=75';"></button><span class="conrad-media-label">Pishina e jashtme</span></figure>
@@ -1588,7 +1588,7 @@ function initConradWorkGallery(container=document){
   if(container===document&&grid.closest('[hidden]'))return;
   grid.dataset.initialized='true';
   const fragment=document.createDocumentFragment();
-  conradWorkMedia.forEach((name,index)=>{
+  [].forEach((name,index)=>{
     const isVideo=/\.mp4$/i.test(name);
     const figure=document.createElement('figure');
     figure.className='conrad-media';
