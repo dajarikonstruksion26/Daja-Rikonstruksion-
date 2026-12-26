@@ -177,6 +177,7 @@ body.documents-modal-active .documents-modal-close:hover{background:#444;}
 .eco-project-link:hover span{transform:translateX(4px);}
 .eco-project-note{margin-top:18px;text-align:center;color:#777;font-size:.75rem;line-height:1.6;}
 .conrad-gallery{margin-top:38px;padding:30px;border:1px solid #e5e9ec;border-radius:16px;background:#fafafa;}
+.conrad-gallery[hidden]{display:none!important;}
 .conrad-gallery-head{text-align:center;max-width:760px;margin:0 auto 24px;}
 .conrad-gallery-head h3{font-family:"Montserrat",sans-serif;font-weight:900;font-size:clamp(1.35rem,3vw,1.85rem);color:var(--dark);line-height:1.2;}
 .conrad-gallery-head h3 span{color:var(--gold-dark);}
@@ -193,6 +194,9 @@ body.documents-modal-active .documents-modal-close:hover{background:#444;}
 .conrad-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s;}
 .conrad-media button:hover img{transform:scale(1.035);}
 .conrad-media video{display:block;width:100%;height:100%;object-fit:cover;background:#111;}
+.conrad-video-button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;}
+.conrad-video-button video{pointer-events:none;}
+.conrad-video-button::after{content:"▶";position:absolute;left:50%;top:50%;display:grid;place-items:center;width:58px;height:58px;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(26,26,26,.72);color:#fff;font-size:1.15rem;box-shadow:0 8px 24px rgba(0,0,0,.32);}
 .conrad-media-label{position:absolute;left:8px;bottom:8px;padding:5px 8px;border-radius:14px;background:rgba(26,26,26,.78);color:#fff;font-family:"Montserrat",sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.4px;pointer-events:none;}
 .conrad-lightbox{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:24px;background:rgba(8,12,16,.9);backdrop-filter:blur(8px);}
 .conrad-lightbox[hidden]{display:none!important;}
@@ -1587,13 +1591,19 @@ function initConradWorkGallery(container=document){
     const figure=document.createElement('figure');
     figure.className='conrad-media';
     if(isVideo){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='conrad-video-button';
+      button.dataset.mediaType='video';
+      button.dataset.mediaSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
+      button.setAttribute('aria-label',`Luaj videon e punimit ${index+1}`);
       const video=document.createElement('video');
       video.src=`assets/conrad-corfu/${encodeURIComponent(name)}`;
       video.muted=true;
       video.preload='none';
       video.playsInline=true;
-      video.controls=true;
-      figure.appendChild(video);
+      button.appendChild(video);
+      figure.appendChild(button);
       const label=document.createElement('span');
       label.className='conrad-media-label';
       label.textContent='Video';
@@ -1632,11 +1642,31 @@ function openConradLightbox(button){
   document.body.style.overflow='hidden';
   lightbox.querySelector('.conrad-lightbox-close').focus();
 }
+function openConradVideoLightbox(button){
+  const lightbox=document.getElementById('conrad-lightbox');
+  const video=document.createElement('video');
+  video.src=button.dataset.mediaSrc;
+  video.controls=true;
+  video.autoplay=true;
+  video.playsInline=true;
+  video.preload='metadata';
+  document.getElementById('conrad-lightbox-media').replaceChildren(video);
+  conradLightboxPreviousOverflow=document.body.style.overflow;
+  lightbox.hidden=false;
+  document.body.style.overflow='hidden';
+  lightbox.querySelector('.conrad-lightbox-close').focus();
+  video.play().catch(()=>{});
+}
 function bindConradLightboxButtons(container=document){
   container.querySelectorAll('[data-media-type="image"]').forEach(button=>{
     if(button.dataset.lightboxBound==='true')return;
     button.dataset.lightboxBound='true';
     button.onclick=()=>openConradLightbox(button);
+  });
+  container.querySelectorAll('[data-media-type="video"]').forEach(button=>{
+    if(button.dataset.lightboxBound==='true')return;
+    button.dataset.lightboxBound='true';
+    button.onclick=()=>openConradVideoLightbox(button);
   });
 }
 bindConradLightboxButtons();
@@ -1673,13 +1703,21 @@ document.getElementById('conrad-portfolio-modal').addEventListener('click',event
     openConradLightbox(mediaButton);
     return;
   }
+  const videoButton=event.target.closest('[data-media-type="video"]');
+  if(videoButton){
+    openConradVideoLightbox(videoButton);
+    return;
+  }
   if(event.target===event.currentTarget)closeConradPortfolioModal();
 });
 function closeConradLightbox(){
   const lightbox=document.getElementById('conrad-lightbox');
   if(lightbox.hidden)return;
   lightbox.hidden=true;
-  document.getElementById('conrad-lightbox-media').replaceChildren();
+  const media=document.getElementById('conrad-lightbox-media');
+  const playingVideo=media.querySelector('video');
+  if(playingVideo){playingVideo.pause();playingVideo.removeAttribute('src');playingVideo.load();}
+  media.replaceChildren();
   document.body.style.overflow=conradLightboxPreviousOverflow;
   conradLightboxPreviousOverflow='';
 }
