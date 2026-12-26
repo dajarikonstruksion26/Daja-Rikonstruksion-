@@ -951,7 +951,7 @@ footer{background:#0b2238;}
         <article class="eco-project-card" data-project-category="hidro">
           <div class="eco-project-art">
             <button type="button" class="eco-project-art-button" onclick="openConradPortfolioModal()" aria-label="Hap portofolin e punimeve në Conrad Corfu">
-              <img src="assets/conrad-corfu/conrad-outdoor-pool.jpg" alt="Pishina e jashtme dhe resorti Conrad Corfu" loading="eager" decoding="async">
+              <img src="assets/conrad-corfu/conrad-outdoor-pool.jpg?v=20261226" alt="Pishina e jashtme dhe resorti Conrad Corfu" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://stories-editor.hilton.com/emea/wp-content/uploads/sites/2/2025/10/Conrad-Corfu-Outdoor-Pool.jpg?w=1920&h=1351&crop=1&q=75';">
               <span class="eco-project-badge">Conrad Corfu · Resorti</span>
             </button>
           </div>
@@ -1584,6 +1584,7 @@ const conradWorkMedia=['HnVideoEditor_2026_07_13_221053171.mp4','HnVideoEditor_2
 function initConradWorkGallery(container=document){
   const grid=container.querySelector('#conrad-work-media-grid');
   if(!grid||grid.dataset.initialized==='true')return;
+  if(container===document&&grid.closest('[hidden]'))return;
   grid.dataset.initialized='true';
   const fragment=document.createDocumentFragment();
   conradWorkMedia.forEach((name,index)=>{
@@ -1598,7 +1599,13 @@ function initConradWorkGallery(container=document){
       button.dataset.mediaSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
       button.setAttribute('aria-label',`Luaj videon e punimit ${index+1}`);
       const video=document.createElement('video');
-      video.src=`assets/conrad-corfu/${encodeURIComponent(name)}`;
+      const originalVideoSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
+      video.src=`assets/conrad-corfu/optimized/${encodeURIComponent(name)}`;
+      video.onerror=()=>{
+        if(video.dataset.fallbackApplied==='true')return;
+        video.dataset.fallbackApplied='true';
+        video.src=originalVideoSrc;
+      };
       video.muted=true;
       video.preload='none';
       video.playsInline=true;
@@ -1645,7 +1652,14 @@ function openConradLightbox(button){
 function openConradVideoLightbox(button){
   const lightbox=document.getElementById('conrad-lightbox');
   const video=document.createElement('video');
-  video.src=button.dataset.mediaSrc;
+  const originalSrc=button.dataset.mediaSrc;
+  const fileName=originalSrc.split('/').pop();
+  video.src=`assets/conrad-corfu/optimized/${encodeURIComponent(fileName)}`;
+  video.onerror=()=>{
+    if(video.dataset.fallbackApplied==='true')return;
+    video.dataset.fallbackApplied='true';
+    video.src=originalSrc;
+  };
   video.controls=true;
   video.autoplay=true;
   video.playsInline=true;
@@ -1682,6 +1696,7 @@ function openConradPortfolioModal(){
   const title=gallery.querySelector('h3');
   if(title)title.id='conrad-portfolio-title';
   document.getElementById('conrad-portfolio-content').replaceChildren(gallery);
+  initConradWorkGallery(gallery);
   bindConradLightboxButtons(gallery);
   modal.hidden=false;
   document.body.style.overflow='hidden';
