@@ -983,9 +983,9 @@ footer{background:#0b2238;}
           <p>Dokumentim nga punimet e kryera në pishina, ballkone dhe seksione të tjera të resortit Conrad Corfu.</p>
         </div>
         <div class="conrad-primary-grid" aria-label="Pamje kryesore të resortit Conrad Corfu">
-          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-outdoor-pool.jpg" aria-label="Hap pamjen kryesore: Pishina e jashtme Conrad Corfu"><img src="assets/conrad-corfu/conrad-outdoor-pool.jpg" alt="Pishina e jashtme dhe zona e relaksit në Conrad Corfu" loading="eager"></button><span class="conrad-media-label">Pishina e jashtme</span></figure>
-          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-lagoon.jpg" aria-label="Hap pamjen kryesore: Laguna Conrad Corfu"><img src="assets/conrad-corfu/conrad-lagoon.jpg" alt="Laguna dhe pishina dekorative në Conrad Corfu" loading="eager"></button><span class="conrad-media-label">Laguna</span></figure>
-          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-pool.jpg" aria-label="Hap pamjen kryesore: Pishina Conrad Corfu"><img src="assets/conrad-corfu/conrad-pool.jpg" alt="Pishina dhe zonat e pushimit në Conrad Corfu" loading="eager"></button><span class="conrad-media-label">Pishina</span></figure>
+          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-outdoor-pool.jpg" aria-label="Hap pamjen kryesore: Pishina e jashtme Conrad Corfu" onclick="openConradLightbox(this)"><img src="assets/conrad-corfu/conrad-outdoor-pool.jpg?v=20261226" alt="Pishina e jashtme dhe zona e relaksit në Conrad Corfu" loading="eager" onerror="this.onerror=null;this.src='https://stories-editor.hilton.com/emea/wp-content/uploads/sites/2/2025/10/Conrad-Corfu-Outdoor-Pool.jpg?w=1920&h=1351&crop=1&q=75';"></button><span class="conrad-media-label">Pishina e jashtme</span></figure>
+          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-lagoon.jpg" aria-label="Hap pamjen kryesore: Laguna Conrad Corfu" onclick="openConradLightbox(this)"><img src="assets/conrad-corfu/conrad-lagoon.jpg?v=20261226" alt="Laguna dhe pishina dekorative në Conrad Corfu" loading="eager" onerror="this.onerror=null;this.src='https://stories-editor.hilton.com/emea/wp-content/uploads/sites/2/2025/10/Conrad-Corfu-Lagoon.jpg?w=1920&q=75';"></button><span class="conrad-media-label">Laguna</span></figure>
+          <figure class="conrad-primary-card"><button type="button" data-media-type="image" data-media-src="assets/conrad-corfu/conrad-pool.jpg" aria-label="Hap pamjen kryesore: Pishina Conrad Corfu" onclick="openConradLightbox(this)"><img src="assets/conrad-corfu/conrad-pool.jpg?v=20261226" alt="Pishina dhe zonat e pushimit në Conrad Corfu" loading="eager" onerror="this.onerror=null;this.src='https://stories-editor.hilton.com/emea/wp-content/uploads/sites/2/2025/10/Conrad-Corfu-Pool.jpg?w=1920&q=75';"></button><span class="conrad-media-label">Pishina</span></figure>
         </div>
         <div class="conrad-media-grid" id="conrad-work-media-grid"></div>
       </div>
@@ -1598,14 +1598,10 @@ function initConradWorkGallery(container=document){
       button.dataset.mediaType='video';
       button.dataset.mediaSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
       button.setAttribute('aria-label',`Luaj videon e punimit ${index+1}`);
+      button.onclick=()=>openConradVideoLightbox(button);
       const video=document.createElement('video');
       const originalVideoSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
-      video.src=`assets/conrad-corfu/optimized/${encodeURIComponent(name)}`;
-      video.onerror=()=>{
-        if(video.dataset.fallbackApplied==='true')return;
-        video.dataset.fallbackApplied='true';
-        video.src=originalVideoSrc;
-      };
+      video.src=originalVideoSrc;
       video.muted=true;
       video.preload='none';
       video.playsInline=true;
@@ -1621,6 +1617,7 @@ function initConradWorkGallery(container=document){
       button.dataset.mediaType='image';
       button.dataset.mediaSrc=`assets/conrad-corfu/${encodeURIComponent(name)}`;
       button.setAttribute('aria-label',`Hap foton e punimit ${index+1}`);
+      button.onclick=()=>openConradLightbox(button);
       const image=document.createElement('img');
       image.src=`assets/conrad-corfu/${encodeURIComponent(name)}`;
       image.alt=`Punim hidroizolimi Conrad Corfu ${index+1}`;
@@ -1653,13 +1650,7 @@ function openConradVideoLightbox(button){
   const lightbox=document.getElementById('conrad-lightbox');
   const video=document.createElement('video');
   const originalSrc=button.dataset.mediaSrc;
-  const fileName=originalSrc.split('/').pop();
-  video.src=`assets/conrad-corfu/optimized/${encodeURIComponent(fileName)}`;
-  video.onerror=()=>{
-    if(video.dataset.fallbackApplied==='true')return;
-    video.dataset.fallbackApplied='true';
-    video.src=originalSrc;
-  };
+  video.src=originalSrc;
   video.controls=true;
   video.autoplay=true;
   video.playsInline=true;
