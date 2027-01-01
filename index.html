@@ -203,6 +203,7 @@ body.documents-modal-active .documents-modal-close:hover{background:#444;}
 .conrad-lightbox-dialog{position:relative;width:min(920px,100%);max-height:90vh;}
 .conrad-lightbox-dialog img,.conrad-lightbox-dialog video{display:block;width:100%;max-height:82vh;object-fit:contain;border-radius:12px;background:#111;}
 .conrad-video-download{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 0;padding:10px 16px;border-radius:8px;background:var(--gold);color:var(--dark2);font-family:"Montserrat",sans-serif;font-size:.72rem;font-weight:800;text-decoration:none;}
+.conrad-video-error{margin:10px 0 0;color:#fff;text-align:center;font-size:.85rem;line-height:1.5;}
 .conrad-lightbox-close{position:absolute;top:-48px;right:0;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#222;font-size:1.45rem;cursor:pointer;}
 .eco-project-art-button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;}
 .eco-project-art-button img{display:block;width:100%;height:100%;object-fit:cover;}
@@ -1669,9 +1670,20 @@ function openConradVideoLightbox(button){
   const baseName=fileName.replace(/\.mp4$/i,'');
   video.src=`assets/conrad-corfu/web/${encodeURIComponent(baseName+'.mp4')}`;
   video.poster=getConradImageSrc('conrad-outdoor-pool.jpg');
-  video.onerror=()=>{
-    // Keep the original MP4 available through the download link if this browser cannot decode it.
+  const errorMessage=document.createElement('p');
+  errorMessage.className='conrad-video-error';
+  errorMessage.setAttribute('role','alert');
+  errorMessage.hidden=true;
+  const showPlaybackError=message=>{
+    errorMessage.textContent=message;
+    errorMessage.hidden=false;
   };
+  const showMediaError=()=>{
+    showPlaybackError(video.error?.code===4
+      ? 'Videoja nuk u hap. Ngarko assets/conrad-corfu/web/ në GitHub; në kompjuter hape faqen përmes HTTP/HTTPS, jo file://.'
+      : 'Videoja nuk u ngarkua. Kontrollo që skedari të jetë te assets/conrad-corfu/web/.');
+  };
+  video.addEventListener('error',showMediaError);
   video.controls=true;
   video.autoplay=true;
   video.playsInline=true;
@@ -1681,13 +1693,21 @@ function openConradVideoLightbox(button){
   download.href=video.src;
   download.target='_blank';
   download.rel='noopener';
-  download.textContent='Hap / shkarko videon origjinale';
-  document.getElementById('conrad-lightbox-media').replaceChildren(video,download);
+  download.textContent='Hap / shkarko videon';
+  document.getElementById('conrad-lightbox-media').replaceChildren(video,download,errorMessage);
   conradLightboxPreviousOverflow=document.body.style.overflow;
   lightbox.hidden=false;
   document.body.style.overflow='hidden';
   lightbox.querySelector('.conrad-lightbox-close').focus();
-  video.play().catch(()=>{});
+  video.play().catch(error=>{
+    if(error.name==='NotAllowedError'){
+      showPlaybackError('Shtyp Play në kontrollet e videos për ta nisur.');
+    }else if(video.error){
+      showMediaError();
+    }else{
+      showPlaybackError('Videoja nuk u luajt. Kontrollo që skedari të jetë te assets/conrad-corfu/web/.');
+    }
+  });
 }
 function bindConradLightboxButtons(container=document){
   container.querySelectorAll('[data-media-type="image"]').forEach(button=>{
