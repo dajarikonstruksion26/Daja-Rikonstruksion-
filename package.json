@@ -1,0 +1,16 @@
+{
+  "name": "daja-supabase-test",
+  "version": "1.0.0",
+  "description": "This is an isolated backend draft. It is not connected to the public website. The Supabase project has been verified read-only, but this draft is not applied or deployed.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "supabase": "^3.8.0"
+  }
+}
